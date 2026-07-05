@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Rocket Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ====================== SCREENS ====================== -->
+
+    <!-- WELCOME SCREEN -->
+    <div id="screen-welcome" class="screen active">
+        <div class="welcome-container">
+            <div class="welcome-rocket-emoji">🚀</div>
+            <h1 class="welcome-title">Rocket Builder</h1>
+            <p class="welcome-subtitle">The Grand Tour of the Universe!</p>
+            <div class="login-box">
+                <input type="text" id="username-input" class="username-input" placeholder="Enter your Astronaut Name" autocomplete="off">
+            </div>
+            <button id="btn-start" class="btn btn-primary btn-glow" onclick="Game.login()">
+                Start Mission
+            </button>
+        </div>
+        <div class="stars-bg"></div>
+    </div>
+
+    <!-- MAP SCREEN -->
+    <div id="screen-map" class="screen">
+        <div class="map-container">
+            <h2 id="map-commander-name">Cosmic Map</h2>
+            <div class="map-list" id="map-list">
+                <!-- Populated by JS -->
+            </div>
+            <button class="btn btn-secondary" style="margin-top:20px;" onclick="Game.showScreen('welcome')">Back</button>
+        </div>
+        <div class="stars-bg"></div>
+    </div>
+
+    <!-- VOCABULARY CHALLENGE SCREEN -->
+    <div id="screen-vocab" class="screen">
+        <div class="vocab-container">
+            <div class="vocab-header">
+                <div class="vocab-part-label" id="vocab-part-label">Earn: Nose Cone</div>
+                <div class="vocab-timer-ring" id="vocab-timer-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="timer-bg" cx="50" cy="50" r="45"/>
+                        <circle class="timer-fg" id="timer-circle" cx="50" cy="50" r="45"/>
+                    </svg>
+                    <span class="timer-text" id="timer-text">5</span>
+                </div>
+            </div>
+            <div class="vocab-word-display" id="vocab-word-display">
+                <span class="vocab-word" id="vocab-word">ASTRONAUT</span>
+            </div>
+            <p class="vocab-meaning" id="vocab-meaning">A person who travels in a spacecraft</p>
+            <p class="vocab-instruction" id="vocab-instruction">Remember this word!</p>
+            <div class="vocab-input-area hidden" id="vocab-input-area">
+                <input type="text" id="vocab-input" class="vocab-input" placeholder="Type here..." autocomplete="off" autocorrect="off" spellcheck="false">
+                <button class="btn btn-primary" id="btn-submit-word" onclick="Game.submitWord()">Submit</button>
+            </div>
+            <div class="vocab-feedback hidden" id="vocab-feedback"></div>
+        </div>
+    </div>
+
+    <!-- ASSEMBLY SCREEN -->
+    <div id="screen-assembly" class="screen">
+        <div class="assembly-ui">
+            <div class="assembly-header">
+                <h2 id="assembly-mission-title">Mission: Moon</h2>
+                <div class="assembly-progress" id="assembly-progress"></div>
+            </div>
+            <div class="assembly-parts-panel" id="parts-panel"></div>
+            <div class="assembly-3d-viewport" id="rocket-viewport">
+                <canvas id="rocket-canvas"></canvas>
+            </div>
+            <div class="assembly-actions">
+                <button class="btn btn-secondary" onclick="Game.showMap()">🗺️ Map</button>
+                <button class="btn btn-secondary" id="btn-earn-part" onclick="Game.goToVocab()">📝 Earn Part</button>
+                <button class="btn btn-primary btn-glow disabled" id="btn-launch" onclick="Game.launchRocket()">🚀 Launch!</button>
+            </div>
+        </div>
+        <!-- Educational Info Card -->
+        <div class="info-card hidden" id="info-card">
+            <div class="info-card-inner">
+                <span class="info-card-close" onclick="Game.closeInfoCard()">✕</span>
+                <h3 id="info-card-title">Part Name</h3>
+                <p id="info-card-text">Educational description</p>
+                <div class="info-card-icon" id="info-card-icon">🔬</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAUNCH SCREEN -->
+    <div id="screen-launch" class="screen">
+        <div class="launch-viewport" id="launch-viewport">
+            <canvas id="launch-canvas"></canvas>
+        </div>
+        <div class="launch-overlay" id="launch-overlay">
+            <div class="launch-countdown" id="launch-countdown">3</div>
+        </div>
+        <div class="launch-result hidden" id="launch-result">
+            <div class="launch-result-inner">
+                <div class="launch-result-icon" id="launch-result-icon">🌟</div>
+                <h2 id="launch-result-title">Mission Complete!</h2>
+                <p id="launch-result-text">You reached the destination!</p>
+                <button class="btn btn-primary" onclick="Game.showMap()">Next Mission</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
